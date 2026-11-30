@@ -104,4 +104,10 @@ public class userController {
         public List<orderItems> getItems() { return items; }
         public void setItems(List<orderItems> items) { this.items = items; }
     }
+
+//    dashboard
+    @GetMapping("/dashboard/users")
+    public long getTotalUsers(){
+        return userRepository.count();
+    }
 }

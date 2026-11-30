@@ -24,7 +24,8 @@ const cartValue = document.querySelector(".cart-value");
 const topBtn = document.getElementById("topbtn");
 const msg = document.getElementById("msg"),
   okBtn = document.getElementById("okBtn"),
-  selectCategory = document.getElementById("select-category");
+  selectCategory = document.getElementById("select-category"),
+  adminBtn=document.getElementById("adminBtn");
 
 // for mobile
 const hamburger = document.querySelector(".hamburger");
@@ -78,6 +79,20 @@ topBtn.addEventListener("click", () => {
     behavior: "smooth",
   });
 });
+
+// admin
+adminBtn.addEventListener("click",()=>{
+  window.location.href="./admin.html";
+});
+
+if(localStorage.getItem("role") === "admin"){
+  adminBtn.style.display="block";
+}
+else{
+  adminBtn.style.display="none";
+}
+
+
 
 // darkmode
 

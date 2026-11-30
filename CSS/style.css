@@ -347,7 +347,7 @@ img {
   border-radius: 1rem;
   padding: 0.5rem;
   color: red;
-  margin-top: 1rem;
+  margin-top: .4rem;
   width: 80%;
   cursor: pointer;
   transition: 0.5s ease;
@@ -356,6 +356,25 @@ img {
 #logoutBtn:hover {
   border-color: none;
   background: red;
+  color: white;
+}
+
+#adminBtn{
+  border-color:orange;
+  border-style: solid;
+  font-size: 1rem;
+  border-radius: 1rem;
+  padding: 0.5rem;
+  color: orange;
+  margin-top: .4rem;
+  width: 80%;
+  cursor: pointer;
+  transition: 0.5s ease;
+}
+
+#adminBtn:hover {
+  border-color: none;
+  background: orange;
   color: white;
 }
 
