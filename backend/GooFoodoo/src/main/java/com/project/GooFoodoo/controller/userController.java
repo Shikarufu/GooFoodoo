@@ -109,5 +109,10 @@ public class userController {
     @GetMapping("/dashboard/users")
     public long getTotalUsers(){
         return userRepository.count();
+        
+    }
+    @GetMapping("/dashboard/orders")
+    public long getTotalOrders(){
+        return orderRepository.count();
     }
 }
