@@ -10,4 +10,5 @@ import java.util.List;
 public interface orderRepository extends JpaRepository<orders,Long> {
 
     List<orders> findByUserId(Long userId);
+    List<orders> findTop10ByOrderByIdDesc();
 }

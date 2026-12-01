@@ -115,4 +115,12 @@ public class userController {
     public long getTotalOrders(){
         return orderRepository.count();
     }
+    @GetMapping("/dashboard/revenue")
+    public double getRevenue(){
+        return orderRepository.findAll().stream().mapToDouble(orders::getTotal).sum();
+    }
+    @GetMapping("/dashboard/recent-orders")
+    public List<orders> recentOrders(){
+        return orderRepository.findTop10ByOrderByIdDesc();
+    }
 }
