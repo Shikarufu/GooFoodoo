@@ -39,6 +39,10 @@ body{
   transition: .3s ease;
 }
 
+.nav-link.active{
+  background:#d0a310;
+}
+
 .sidebar a:hover{
   background:#d0a310 ;
   transform: translateX(4px);

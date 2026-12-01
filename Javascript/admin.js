@@ -31,12 +31,12 @@ fetch(`${api_url}/dashboard/revenue`)
   });
 // recent orders
 
-function renderOrder(orders=[]){
-  const tbody=document.getElementById("recentOrders");
-  if(!tbody) return;
-  tbody.innerHTML="";
-  if(!Array.isArray(orders) || orders.length === 0){
-    tbody.innerHTML=`
+function renderOrder(orders = []) {
+  const tbody = document.getElementById("recentOrders");
+  if (!tbody) return;
+  tbody.innerHTML = "";
+  if (!Array.isArray(orders) || orders.length === 0) {
+    tbody.innerHTML = `
       <tr>
         <td colspan="4" class="empty-state">No recent orders found</td>
       </tr>
@@ -44,21 +44,21 @@ function renderOrder(orders=[]){
 
     return;
   }
-  const fragment=document.createDocumentFragment();
+  const fragment = document.createDocumentFragment();
 
-  orders.forEach((order)=>{
-    const tr=document.createElement("tr");
+  orders.forEach((order) => {
+    const tr = document.createElement("tr");
 
-    const idCell=document.createElement("td");
-    idCell.className="order-id";
+    const idCell = document.createElement("td");
+    idCell.className = "order-id";
     // either id or empty
-    idCell.textContent=`#${order.id ?? ""}`;
+    idCell.textContent = `#${order.id ?? ""}`;
 
-    const customerCell=document.createElement("td");
-    customerCell.textContent=`${order.customerName ?? "Guest"}`;
+    const customerCell = document.createElement("td");
+    customerCell.textContent = `${order.customerName ?? "Guest"}`;
 
-    const totalCell=document.createElement("td");
-    totalCell.className="order-total";
+    const totalCell = document.createElement("td");
+    totalCell.className = "order-total";
     const numericTotal = Number(order.total ?? 0);
     totalCell.textContent = `$${numericTotal.toFixed(2)}`;
 
@@ -68,16 +68,25 @@ function renderOrder(orders=[]){
     badge.textContent = order.paymentMethod ?? "N/A";
     paymentCell.appendChild(badge);
 
-    tr.append(idCell,customerCell,totalCell,paymentCell);
+    tr.append(idCell, customerCell, totalCell, paymentCell);
     fragment.appendChild(tr);
   });
 
   tbody.appendChild(fragment);
-  
 }
 
 fetch(`${api_url}/dashboard/recent-orders`)
-.then((r) => r.json())
-.then((d) => {
-  renderOrder(d);
+  .then((r) => r.json())
+  .then((d) => {
+    renderOrder(d);
+  });
+
+document.querySelectorAll(".nav-link").forEach((item) => {
+  item.addEventListener("click", () => {
+    document
+      .querySelectorAll(".nav-link")
+      .forEach((x) => x.classList.remove("active"));
+
+    item.classList.add("active");
+  });
 });
