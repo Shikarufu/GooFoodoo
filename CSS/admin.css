@@ -113,10 +113,11 @@ body{
   letter-spacing: .04em;
   color: #6b7280;
   padding: 12px 14px;
-  border-bottom: 2px solid #f3f4f6;
+  border-bottom: 2px solid #ffe279;
 }
 
 .order-table tbody td{
+  text-align: center;
   padding: 14px;
   border-bottom: 1px solid #f3f4f6;
   color: #111827;
@@ -128,7 +129,7 @@ body{
 }
 
 .order-table tbody tr:hover{
-  background-color: #fffbeb;
+  background-color: #fff5cb;
 }
 
 .order-id{

@@ -68,7 +68,7 @@ function renderOrder(orders=[]){
     badge.textContent = order.paymentMethod ?? "N/A";
     paymentCell.appendChild(badge);
 
-    td.append(idCell,customerCell,totalCell,paymentCell);
+    tr.append(idCell,customerCell,totalCell,paymentCell);
     fragment.appendChild(tr);
   });
 
@@ -77,7 +77,7 @@ function renderOrder(orders=[]){
 }
 
 fetch(`${api_url}/dashboard/recent-orders`)
-  .then((r) => r.json())
-  .then((d) => {
-    renderOrder(d);
-  });
+.then((r) => r.json())
+.then((d) => {
+  renderOrder(d);
+});
