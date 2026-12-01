@@ -30,30 +30,54 @@ fetch(`${api_url}/dashboard/revenue`)
     revenue.textContent = "$" + d.toFixed(2);
   });
 // recent orders
+
+function renderOrder(orders=[]){
+  const tbody=document.getElementById("recentOrders");
+  if(!tbody) return;
+  tbody.innerHTML="";
+  if(!Array.isArray(orders) || orders.length === 0){
+    tbody.innerHTML=`
+      <tr>
+        <td colspan="4" class="empty-state">No recent orders found</td>
+      </tr>
+    `;
+
+    return;
+  }
+  const fragment=document.createDocumentFragment();
+
+  orders.forEach((order)=>{
+    const tr=document.createElement("tr");
+
+    const idCell=document.createElement("td");
+    idCell.className="order-id";
+    // either id or empty
+    idCell.textContent=`#${order.id ?? ""}`;
+
+    const customerCell=document.createElement("td");
+    customerCell.textContent=`${order.customerName ?? "Guest"}`;
+
+    const totalCell=document.createElement("td");
+    totalCell.className="order-total";
+    const numericTotal = Number(order.total ?? 0);
+    totalCell.textContent = `$${numericTotal.toFixed(2)}`;
+
+    const paymentCell = document.createElement("td");
+    const badge = document.createElement("span");
+    badge.className = "payment-badge";
+    badge.textContent = order.paymentMethod ?? "N/A";
+    paymentCell.appendChild(badge);
+
+    td.append(idCell,customerCell,totalCell,paymentCell);
+    fragment.appendChild(tr);
+  });
+
+  tbody.appendChild(fragment);
+  
+}
+
 fetch(`${api_url}/dashboard/recent-orders`)
   .then((r) => r.json())
   .then((d) => {
-    const tBody = document.getElementById("recentOrders");
-
-    d.forEach((order) => {
-      tBody.innerHTML += `
-      <tr>
-        <td>
-          #${order.id}
-        </td>
-
-        <td>
-          ${order.customerName}
-        </td>
-
-        <td>
-          $${order.total}
-        </td>
-
-        <td>
-          ${order.paymentMethod}
-        </td>
-      </tr>
-    `;
-    });
+    renderOrder(d);
   });
