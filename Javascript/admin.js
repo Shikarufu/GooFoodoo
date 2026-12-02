@@ -6,29 +6,36 @@
 //   window.location.href="../index..html";
 // }
 
-const totalUsers = document.getElementById("totalUsers"),
+const content = document.getElementById("content"),
+  dashboardLink = document.getElementById("dashboardLink"),
+  ordersLink = document.getElementById("ordersLink");
+
+function loadDashboardStat() {
+  const totalUsers = document.getElementById("totalUsers"),
   totalOrders = document.getElementById("totalOrders"),
   revenue = document.getElementById("revenue");
 
-// total users
-fetch(`${api_url}/dashboard/users`)
-  .then((response) => response.json())
-  .then((data) => {
-    totalUsers.textContent = data;
-  });
+  // total users
+  fetch(`${api_url}/dashboard/users`)
+    .then((response) => response.json())
+    .then((data) => {
+      totalUsers.textContent = data;
+    });
 
-// total orders
-fetch(`${api_url}/dashboard/orders`)
-  .then((r) => r.json())
-  .then((d) => {
-    totalOrders.textContent = d;
-  });
-// revenue
-fetch(`${api_url}/dashboard/revenue`)
-  .then((r) => r.json())
-  .then((d) => {
-    revenue.textContent = "$" + d.toFixed(2);
-  });
+  // total orders
+  fetch(`${api_url}/dashboard/orders`)
+    .then((r) => r.json())
+    .then((d) => {
+      totalOrders.textContent = d;
+    });
+  // revenue
+  fetch(`${api_url}/dashboard/revenue`)
+    .then((r) => r.json())
+    .then((d) => {
+      revenue.textContent = "$" + d.toFixed(2);
+    });
+}
+
 // recent orders
 
 function renderOrder(orders = []) {
@@ -90,3 +97,97 @@ document.querySelectorAll(".nav-link").forEach((item) => {
     item.classList.add("active");
   });
 });
+
+function loadDashboard() {
+  content.innerHTML = `
+    <h1>Dashboard</h1>
+
+    <div class="stats">
+      <div class="card">
+        <h3>Total Orders</h3>
+        <h2 id="totalOrders">0</h2>
+      </div>
+
+      <div class="card">
+        <h3>Revenue</h3>
+        <h2 id="revenue">$0</h2>
+      </div>
+
+      <div class="card">
+        <h3>Users</h3>
+        <h2 id="totalUsers">0</h2>
+      </div>
+    </div>
+    <section class="recent-order-card">
+      <div class="recent-order-header">
+        <h2>Recent Orders</h2>
+        <span class="order-subtitle">Lastest Activity</span>
+      </div>
+
+      <div class="table-responsive">
+        <table  class="order-table">
+          <thead>
+            <tr>
+              <th>Order Id</th>
+              <th>Customer Name</th>
+              <th>Total</th>
+              <th>Payment Method</th>
+            </tr>
+          </thead>
+          <tbody id="recentOrders">
+
+          </tbody>
+
+        </table>
+      </div>
+    </section>
+  `;
+  loadDashboardStat();
+}
+
+function loadOrders() {
+  content.innerHTML = `
+    <div class="section-header">
+      <h1>📦 Orders</h1>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Customer Name</th>
+            <th>Payment</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="orders-table">
+          
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+const ordersTable=document.getElementById("orders-table");
+
+fetch(`${api_url}/dashboard/recent-orders`)
+.then(r=>r.json())
+.then(d=>{
+  ordersTable.innerHTML=
+  `
+    <td>${d.id}</td>
+    <td>${d.customerName}</td>
+    <td>${d.paymentMethod}</td>
+    <td>${d.total}</td>
+    <td>
+      <span class="status delivered">Delivered</span>
+    </td>
+
+  `;
+});
+
+dashboardLink.addEventListener("click", loadDashboard);
+ordersLink.addEventListener("click", loadOrders);
+
+loadDashboard();

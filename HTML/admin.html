@@ -12,55 +12,17 @@
     <div class="dashboard">
       <aside class="sidebar">
         <h2>GooFoodoo</h2>
-        <a href="#" class="nav-link active">Dashboard</a>
-        <a href="#" class="nav-link">Orders</a>
+        <a href="#" id="dashboardLink" class="nav-link active">Dashboard</a>
+        <a href="#" id="ordersLink" class="nav-link">Orders</a>
         <a href="#" class="nav-link">Users</a>
         <a href="#" class="nav-link">Revenue</a>
         <a href="#" class="nav-link" style="color: red;">Logout</a>
       </aside>
 
       <main class="main-content">
-        <h1>Dashboard</h1>
-
-        <div class="stats">
-          <div class="card">
-            <h3>Total Orders</h3>
-            <h2 id="totalOrders">0</h2>
-          </div>
-
-          <div class="card">
-            <h3>Revenue</h3>
-            <h2 id="revenue">$0</h2>
-          </div>
-
-          <div class="card">
-            <h3>Users</h3>
-            <h2 id="totalUsers">0</h2>
-          </div>
+        <div id="content">
+          
         </div>
-        <section class="recent-order-card">
-          <div class="recent-order-header">
-            <h2>Recent Orders</h2>
-            <span class="order-subtitle">Lastest Activity</span>
-          </div>
-
-          <div class="table-responsive">
-            <table  class="order-table">
-              <thead>
-                <tr>
-                  <th>Order Id</th>
-                  <th>Customer Name</th>
-                  <th>Total</th>
-                  <th>Payment Method</th>
-                </tr>
-              </thead>
-              <tbody id="recentOrders">
-
-              </tbody>
-
-            </table>
-          </div>
-        </section>
       </main>
     </div>
   </body>
