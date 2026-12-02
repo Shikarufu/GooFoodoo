@@ -168,21 +168,23 @@ function loadOrders() {
     </div>
   `;
 
-  fetch(`${api_url}/dashboard/recent-orders`)
+  fetch(`${api_url}/dashboard/allOrders`)
     .then((r) => r.json())
     .then((d) => {
       const ordersTable = document.getElementById("orders-table");
 
-      ordersTable.innerHTML += `
-        <td>${d.id}</td>
-        <td>${d.customerName}</td>
-        <td>${d.paymentMethod}</td>
-        <td>${d.total}</td>
+      d.forEach((order) => {
+        ordersTable.innerHTML += `
+        <td>${order.id ?? "No Id"}</td>
+        <td>${order.customerName ?? "No Name"}</td>
+        <td>${order.paymentMethod ?? "No Payment"}</td>
+        <td>${order.total ?? "No Total"}</td>
         <td>
           <span class="status delivered">Delivered</span>
         </td>
       `;
       });
+    });
 }
 
 dashboardLink.addEventListener("click", loadDashboard);

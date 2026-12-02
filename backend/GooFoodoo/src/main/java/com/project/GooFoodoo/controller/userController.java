@@ -123,4 +123,8 @@ public class userController {
     public List<orders> recentOrders(){
         return orderRepository.findTop10ByOrderByIdDesc();
     }
+    @GetMapping("/dashboard/allOrders")
+    public List<orders> allOrders(){
+        return orderRepository.findAllByOrderByIdDesc();
+    }
 }
