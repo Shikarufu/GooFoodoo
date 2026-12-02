@@ -174,7 +174,7 @@ const ordersTable=document.getElementById("orders-table");
 fetch(`${api_url}/dashboard/recent-orders`)
 .then(r=>r.json())
 .then(d=>{
-  ordersTable.innerHTML=
+  ordersTable.innerHTML+=
   `
     <td>${d.id}</td>
     <td>${d.customerName}</td>
