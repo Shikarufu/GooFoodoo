@@ -12,8 +12,8 @@ const content = document.getElementById("content"),
 
 function loadDashboardStat() {
   const totalUsers = document.getElementById("totalUsers"),
-  totalOrders = document.getElementById("totalOrders"),
-  revenue = document.getElementById("revenue");
+    totalOrders = document.getElementById("totalOrders"),
+    revenue = document.getElementById("revenue");
 
   // total users
   fetch(`${api_url}/dashboard/users`)
@@ -169,13 +169,12 @@ function loadOrders() {
   `;
 }
 
-const ordersTable=document.getElementById("orders-table");
-
 fetch(`${api_url}/dashboard/recent-orders`)
-.then(r=>r.json())
-.then(d=>{
-  ordersTable.innerHTML+=
-  `
+  .then((r) => r.json())
+  .then((d) => {
+    const ordersTable = document.getElementById("orders-table");
+
+    ordersTable.innerHTML += `
     <td>${d.id}</td>
     <td>${d.customerName}</td>
     <td>${d.paymentMethod}</td>
@@ -185,7 +184,7 @@ fetch(`${api_url}/dashboard/recent-orders`)
     </td>
 
   `;
-});
+  });
 
 dashboardLink.addEventListener("click", loadDashboard);
 ordersLink.addEventListener("click", loadOrders);
