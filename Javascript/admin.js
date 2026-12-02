@@ -167,24 +167,23 @@ function loadOrders() {
       </table>
     </div>
   `;
+
+  fetch(`${api_url}/dashboard/recent-orders`)
+    .then((r) => r.json())
+    .then((d) => {
+      const ordersTable = document.getElementById("orders-table");
+
+      ordersTable.innerHTML += `
+        <td>${d.id}</td>
+        <td>${d.customerName}</td>
+        <td>${d.paymentMethod}</td>
+        <td>${d.total}</td>
+        <td>
+          <span class="status delivered">Delivered</span>
+        </td>
+      `;
+      });
 }
-
-fetch(`${api_url}/dashboard/recent-orders`)
-  .then((r) => r.json())
-  .then((d) => {
-    const ordersTable = document.getElementById("orders-table");
-
-    ordersTable.innerHTML += `
-    <td>${d.id}</td>
-    <td>${d.customerName}</td>
-    <td>${d.paymentMethod}</td>
-    <td>${d.total}</td>
-    <td>
-      <span class="status delivered">Delivered</span>
-    </td>
-
-  `;
-  });
 
 dashboardLink.addEventListener("click", loadDashboard);
 ordersLink.addEventListener("click", loadOrders);
