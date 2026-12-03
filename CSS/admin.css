@@ -205,3 +205,13 @@ tbody tr:hover {
   background: #fee2e2;
   color: #991b1b;
 }
+
+
+.search-box{
+  width: 20%;
+  padding: .5rem;
+  margin-bottom: 1rem;
+  border-radius: 1rem;
+  border-style: none;
+  
+}

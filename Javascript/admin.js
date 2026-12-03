@@ -8,7 +8,8 @@
 
 const content = document.getElementById("content"),
   dashboardLink = document.getElementById("dashboardLink"),
-  ordersLink = document.getElementById("ordersLink");
+  ordersLink = document.getElementById("ordersLink"),
+  usersLink = document.getElementById("usersLink");
 
 function loadDashboardStat() {
   const totalUsers = document.getElementById("totalUsers"),
@@ -187,7 +188,69 @@ function loadOrders() {
     });
 }
 
+function loadUsersData() {
+  fetch(`${api_url}/dashboard/allUsers`)
+    .then((r) => r.json())
+    .then((d) => {
+      const table = document.getElementById("userstable");
+      table.innerHTML = "";
+      d.forEach((r) => {
+        table.innerHTML += `
+        <tr>
+          <td${r.id}</td$>
+          <td>${r.name}</td>
+          <td>${r.email}</td>
+        </tr>
+      `;
+      });
+    });
+}
+
+function loadUsers() {
+  content.innerHTML = `
+    <div class="section-header">
+      <h2>👥 Users</h2>
+      <span id="msg"></span>
+    </div>
+
+    <div class="table-card">
+      <input type="text" placeholder="Search user..." id="searchUsers" class="search-box">
+      <table>
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+        <tbody id="userstable">
+
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  const searchInput = document.getElementById("searchUsers"),
+        msg=document.getElementById("msg");
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      const keyword = this.value.toLowerCase();
+      document.querySelectorAll("#userstable tr").forEach((r) => {
+        r.style.display = r.textContent.toLowerCase().includes(keyword)
+          ? ""
+          : "none";
+      });
+    });
+  }
+  else{
+    msg.textContent="No data";
+  }
+
+  loadUsersData();
+}
+
 dashboardLink.addEventListener("click", loadDashboard);
 ordersLink.addEventListener("click", loadOrders);
+usersLink.addEventListener("click", loadUsers);
 
 loadDashboard();
