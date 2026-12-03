@@ -1,10 +1,11 @@
-// const role=localStorage.getItem("role");
+const role=localStorage.getItem("role");
 
-// if(role !== "admin"){
-//   alert("access denied");
+if(role !== "Admin"){
+  // alert("access denied");
+  console.log("Wait who are you");
 
-//   window.location.href="../index..html";
-// }
+  // window.location.href="../index..html";
+}
 
 const content = document.getElementById("content"),
   dashboardLink = document.getElementById("dashboardLink"),
@@ -197,9 +198,10 @@ function loadUsersData() {
       d.forEach((r) => {
         table.innerHTML += `
         <tr>
-          <td${r.id}</td$>
+          <td>${r.id}</td>
           <td>${r.name}</td>
           <td>${r.email}</td>
+          <td>${r.role}</td>
         </tr>
       `;
       });
@@ -221,6 +223,7 @@ function loadUsers() {
             <th>Id</th>
             <th>Name</th>
             <th>Email</th>
+            <th>Role</th>
           </tr>
         </thead>
         <tbody id="userstable">

@@ -12,6 +12,7 @@ public class User {
 //    user id
     private Long id;
     private String name,email,password;
+    private String role="User";
 
     //setter
     public void setId(Long id){
@@ -26,6 +27,7 @@ public class User {
     public void setPassword(String pw){
         this.password=pw;
     }
+    public void setRole(String role){this.role=role;}
 
     //getter
     public long getId(){
@@ -40,5 +42,6 @@ public class User {
     public String getPassword(){
         return password;
     }
+    public String getRole(){return role;}
 
 }

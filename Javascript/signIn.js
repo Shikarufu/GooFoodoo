@@ -72,7 +72,10 @@ signIn.addEventListener("click", async (e) => {
       if(response.ok){
         const user=await response.json();
 
+        
+
         localStorage.setItem("userId",user.id);
+        localStorage.setItem("role",user.role);
         console.log("login success");
         successModal.classList.add("見せて");
 
