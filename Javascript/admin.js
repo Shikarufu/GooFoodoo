@@ -10,7 +10,8 @@ if(role !== "Admin"){
 const content = document.getElementById("content"),
   dashboardLink = document.getElementById("dashboardLink"),
   ordersLink = document.getElementById("ordersLink"),
-  usersLink = document.getElementById("usersLink");
+  usersLink = document.getElementById("usersLink"),
+  logoutLink=document.getElementById("logoutLink");
 
 function loadDashboardStat() {
   const totalUsers = document.getElementById("totalUsers"),
@@ -99,6 +100,13 @@ document.querySelectorAll(".nav-link").forEach((item) => {
     item.classList.add("active");
   });
 });
+
+// logoutLink.addEventListener("click",()=>{
+//   document.body.classList.add("fade-out");
+//   setTimeout(()=>{
+//     window.location.href="../index.html";
+//   },500);
+// });
 
 function loadDashboard() {
   content.innerHTML = `
@@ -201,7 +209,11 @@ function loadUsersData() {
           <td>${r.id}</td>
           <td>${r.name}</td>
           <td>${r.email}</td>
-          <td>${r.role}</td>
+          <td>
+            <span class="role-badge ${r.role}">
+              ${r.role}
+            </span>
+          </td>
         </tr>
       `;
       });

@@ -82,10 +82,10 @@ topBtn.addEventListener("click", () => {
 
 // admin
 adminBtn.addEventListener("click",()=>{
-  window.location.href="./admin.html";
+  window.location.href="HTML/admin.html";
 });
 
-if(localStorage.getItem("role") === "admin"){
+if(localStorage.getItem("role") === "Admin"){
   adminBtn.style.display="block";
 }
 else{

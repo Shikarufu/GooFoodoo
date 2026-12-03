@@ -11,6 +11,10 @@ body {
   font-family: sans-serif;
 }
 
+body.fade-out {
+  opacity: 0;
+}
+
 .dashboard {
   display: flex;
   min-height: 100vh;
@@ -213,5 +217,22 @@ tbody tr:hover {
   margin-bottom: 1rem;
   border-radius: 1rem;
   border-style: none;
-  
+
+}
+
+.role-badge{
+  padding: .4rem .8rem;
+  font-size: .8rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.role-badge.Admin{
+  background: rgb(2, 194, 2);
+  color: white;
+}
+
+.role-badge.User{
+  background: rgb(255, 182, 47);
+  color: white;
 }
