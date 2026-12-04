@@ -42,12 +42,14 @@ GooFoodoo
 │   │   │   ├── mvnw.cmd
 │   │   │   └── porm.xml
 ├── CSS/
+│   ├── admin.css
 │   ├── checkOut.css
 │   ├── history.css
 │   ├── signIn.css
 │   ├── signUp.css
 │   └── style.css
 ├── HTML/
+│   ├── admin.html
 │   ├── checkOut.html
 │   ├── history.html
 │   ├── signIn.html
@@ -56,6 +58,7 @@ GooFoodoo
 │   ├── delivery-boy.png
 │   └── ...
 ├── Javascript/
+│   ├── admin.js
 │   ├── checkOut.js
 │   ├── config.js
 │   ├── history.js

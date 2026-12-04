@@ -242,3 +242,12 @@ tbody tr:hover {
   padding: 2rem;
   box-shadow: 0 10px 25px rgba(242, 189, 18, 0.35);
 }
+
+.add-btn{
+  background:#f2bd12;
+  border: none;
+  cursor: pointer;
+  padding: 1rem;
+  border-radius: 1rem;
+}
+/* tmr continue */

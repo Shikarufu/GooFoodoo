@@ -12,7 +12,8 @@ const content = document.getElementById("content"),
   ordersLink = document.getElementById("ordersLink"),
   usersLink = document.getElementById("usersLink"),
   logoutLink = document.getElementById("logoutLink"),
-  revenueLink=document.getElementById("revenueLink");
+  revenueLink=document.getElementById("revenueLink")
+  productLink=document.getElementById("productLink");
 
 function loadDashboardStat() {
   const totalUsers = document.getElementById("totalUsers"),
@@ -110,6 +111,24 @@ logoutLink.addEventListener("click", () => {
     window.location.href = "../index.html";
   }, 500);
 });
+
+function loadProduct(){
+  content.innerHTML=`
+    <div class="section-header">
+      <h1>
+        Production
+      </h1>
+
+      <button class="add-btn" id="addProductBtn">
+        + add product
+      </button>
+    </div>
+
+    <div id="productTables">
+      
+    </div>
+  `;
+}
 
 function loadRevenueData(){
   fetch(`${api_url}/dashboard/revenue`)
@@ -314,5 +333,6 @@ dashboardLink.addEventListener("click", loadDashboard);
 ordersLink.addEventListener("click", loadOrders);
 usersLink.addEventListener("click", loadUsers);
 revenueLink.addEventListener("click",loadRevenue);
+productLink.addEventListener("click",loadProduct);
 
 loadDashboard();
