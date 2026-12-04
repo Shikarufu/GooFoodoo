@@ -125,7 +125,7 @@ public class userController {
     }
     @GetMapping("/dashboard/allOrders")
     public List<orders> allOrders(){
-        return orderRepository.findAllByOrderByIdDesc();
+        return orderRepository.findAllByOrderByIdAsc();
     }
 
     @GetMapping("/dashboard/allUsers")

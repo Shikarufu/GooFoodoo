@@ -1,6 +1,6 @@
-const role=localStorage.getItem("role");
+const role = localStorage.getItem("role");
 
-if(role !== "Admin"){
+if (role !== "Admin") {
   // alert("access denied");
   console.log("Wait who are you");
 
@@ -11,7 +11,8 @@ const content = document.getElementById("content"),
   dashboardLink = document.getElementById("dashboardLink"),
   ordersLink = document.getElementById("ordersLink"),
   usersLink = document.getElementById("usersLink"),
-  logoutLink=document.getElementById("logoutLink");
+  logoutLink = document.getElementById("logoutLink"),
+  revenueLink=document.getElementById("revenueLink");
 
 function loadDashboardStat() {
   const totalUsers = document.getElementById("totalUsers"),
@@ -96,17 +97,63 @@ document.querySelectorAll(".nav-link").forEach((item) => {
     document
       .querySelectorAll(".nav-link")
       .forEach((x) => x.classList.remove("active"));
+    // tmr do revenue
 
     item.classList.add("active");
   });
 });
 
-// logoutLink.addEventListener("click",()=>{
-//   document.body.classList.add("fade-out");
-//   setTimeout(()=>{
-//     window.location.href="../index.html";
-//   },500);
-// });
+logoutLink.addEventListener("click", () => {
+  localStorage.removeItem("userId");
+  document.body.classList.add("fade-out");
+  setTimeout(() => {
+    window.location.href = "../index.html";
+  }, 500);
+});
+
+function loadRevenueData(){
+  fetch(`${api_url}/dashboard/revenue`)
+  .then(r=>r.json())
+  .then(d=>{
+    document.getElementById("totalRevenue").textContent=d;
+  });
+
+  fetch(`${api_url}/dashboard/orders`)
+  .then(r=>r.json())
+  .then(d=>{
+    document.getElementById("revenueOrders").textContent=d;
+  });
+}
+
+function loadRevenue() {
+  content.innerHTML = `
+    <div class="section-header">
+      <h1>
+          💰 Revenue
+      </h1>
+    </div>
+    <div class="stats">
+        <div class="card">
+            <h3>
+                Total Revenue
+            </h3>
+            <h1 id="totalRevenue">
+                $0
+            </h1>
+        </div>
+        <div class="card">
+            <h3>
+                Total Orders
+            </h3>
+            <h1 id="revenueOrders">
+                0
+            </h1>
+        </div>
+    </div>
+  `;
+
+  loadRevenueData();
+}
 
 function loadDashboard() {
   content.innerHTML = `
@@ -246,7 +293,7 @@ function loadUsers() {
   `;
 
   const searchInput = document.getElementById("searchUsers"),
-        msg=document.getElementById("msg");
+    msg = document.getElementById("msg");
   if (searchInput) {
     searchInput.addEventListener("input", function () {
       const keyword = this.value.toLowerCase();
@@ -256,9 +303,8 @@ function loadUsers() {
           : "none";
       });
     });
-  }
-  else{
-    msg.textContent="No data";
+  } else {
+    msg.textContent = "No data";
   }
 
   loadUsersData();
@@ -267,5 +313,6 @@ function loadUsers() {
 dashboardLink.addEventListener("click", loadDashboard);
 ordersLink.addEventListener("click", loadOrders);
 usersLink.addEventListener("click", loadUsers);
+revenueLink.addEventListener("click",loadRevenue);
 
 loadDashboard();

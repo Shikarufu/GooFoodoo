@@ -348,7 +348,7 @@ img {
   padding: 0.5rem;
   color: red;
   margin-top: .4rem;
-  width: 80%;
+  width: 100%;
   cursor: pointer;
   transition: 0.5s ease;
 }
@@ -367,7 +367,7 @@ img {
   padding: 0.5rem;
   color: orange;
   margin-top: .4rem;
-  width: 80%;
+  width: 100%;
   cursor: pointer;
   transition: 0.5s ease;
 }
@@ -758,9 +758,9 @@ selectedcontent .icon {
 
 #category-form {
   background: var(--gold-finger);
-  padding: 0.4rem;
+  padding: 0.6rem;
   border-radius: 1rem;
-  width: 30%;
+  width: 40%;
 }
 
 #category-form p {
