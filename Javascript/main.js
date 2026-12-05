@@ -351,7 +351,7 @@ let welcomeUser = document.getElementById("welcomeUser"),
   opt = document.getElementById("opt");
 
 if (userId) {
-  fetch(`${api_url}/${userId}`)
+  fetch(`${api_url}/users/${userId}`)
     .then((response) => response.json())
     .then((user) => {
       welcomeUser.textContent = `Welcome back ${user.name} 💖`;

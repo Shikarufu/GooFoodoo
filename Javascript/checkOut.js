@@ -145,7 +145,7 @@ function gotoStep(step) {
 // cartProduct.length=0;
 const userId = localStorage.getItem("userId");
 let fullName = null;
-fetch(`${api_url}/${userId}`)
+fetch(`${api_url}/users/${userId}`)
   .then((response) => response.json())
   .then((user) => {
     fullName = user.name;
@@ -387,7 +387,7 @@ document.getElementById("placeOrderBtn").addEventListener("click", async () => {
   console.log(orderRequest);
 
   try {
-    await fetch(`${api_url}/order`, {
+    await fetch(`${api_url}/users/order`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

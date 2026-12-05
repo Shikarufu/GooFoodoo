@@ -131,13 +131,13 @@ function loadProduct(){
 }
 
 function loadRevenueData(){
-  fetch(`${api_url}/dashboard/revenue`)
+  fetch(`${api_url}/users/dashboard/revenue`)
   .then(r=>r.json())
   .then(d=>{
     document.getElementById("totalRevenue").textContent=d;
   });
 
-  fetch(`${api_url}/dashboard/orders`)
+  fetch(`${api_url}/users/dashboard/orders`)
   .then(r=>r.json())
   .then(d=>{
     document.getElementById("revenueOrders").textContent=d;
@@ -244,7 +244,7 @@ function loadOrders() {
     </div>
   `;
 
-  fetch(`${api_url}/dashboard/allOrders`)
+  fetch(`${api_url}/users/dashboard/allOrders`)
     .then((r) => r.json())
     .then((d) => {
       const ordersTable = document.getElementById("orders-table");
@@ -264,7 +264,7 @@ function loadOrders() {
 }
 
 function loadUsersData() {
-  fetch(`${api_url}/dashboard/allUsers`)
+  fetch(`${api_url}/users/dashboard/allUsers`)
     .then((r) => r.json())
     .then((d) => {
       const table = document.getElementById("userstable");

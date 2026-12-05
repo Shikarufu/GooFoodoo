@@ -23,7 +23,7 @@ backBtn.addEventListener("click", (e) => {
 let currentUser = null;
 const userId = localStorage.getItem("userId");
 
-fetch(`${api_url}/${userId}`)
+fetch(`${api_url}/users/${userId}`)
   .then((response) => response.json())
   .then((user) => {
     currentUser = user;
@@ -105,7 +105,7 @@ let allOrder = [];
 // for downloadReceipt method
 let allOrders = [];
 
-fetch(`${api_url}/order/${userId}`)
+fetch(`${api_url}/users/order/${userId}`)
   .then((response) => response.json())
   .then((orders) => {
     const totalSpents = orders.reduce((sum, order) => {
@@ -198,7 +198,7 @@ async function downloadReceipt(order) {
   const { jsPDF } = window.jspdf;
 
   try {
-    const response = await fetch(`${api_url}/orderItem/${order.id}`);
+    const response = await fetch(`${api_url}/users/orderItem/${order.id}`);
     const items = await response.json();
 
     // Fallback in case the API returns an object containing the array (e.g., data.items or data.data)

@@ -66,7 +66,7 @@ signUp.addEventListener("click", async (e) => {
   // this once the user fill the form
   else {
     try{
-      const response = await fetch(`${api_url}/register`, {
+      const response = await fetch(`${api_url}/users/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

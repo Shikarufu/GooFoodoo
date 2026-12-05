@@ -57,7 +57,7 @@ signIn.addEventListener("click", async (e) => {
   }
   else{
     try{
-      const response=await fetch(`${api_url}/login`,{
+      const response=await fetch(`${api_url}/users/login`,{
         method:"POST",
         headers:{
           "Content-Type":"application/json"
