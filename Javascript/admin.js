@@ -21,20 +21,20 @@ function loadDashboardStat() {
     revenue = document.getElementById("revenue");
 
   // total users
-  fetch(`${api_url}/dashboard/users`)
+  fetch(`${api_url}/users/dashboard/users`)
     .then((response) => response.json())
     .then((data) => {
       totalUsers.textContent = data;
     });
 
   // total orders
-  fetch(`${api_url}/dashboard/orders`)
+  fetch(`${api_url}/users/dashboard/orders`)
     .then((r) => r.json())
     .then((d) => {
       totalOrders.textContent = d;
     });
   // revenue
-  fetch(`${api_url}/dashboard/revenue`)
+  fetch(`${api_url}/users/dashboard/revenue`)
     .then((r) => r.json())
     .then((d) => {
       revenue.textContent = "$" + d.toFixed(2);
@@ -87,7 +87,7 @@ function renderOrder(orders = []) {
   tbody.appendChild(fragment);
 }
 
-fetch(`${api_url}/dashboard/recent-orders`)
+fetch(`${api_url}/users/dashboard/recent-orders`)
   .then((r) => r.json())
   .then((d) => {
     renderOrder(d);
