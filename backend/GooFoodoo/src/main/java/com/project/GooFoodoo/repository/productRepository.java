@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface productRepository extends JpaRepository<product,Long> {
+    boolean existsByNameIgnoreCase(String trim);
 }
