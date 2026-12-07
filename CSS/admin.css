@@ -251,3 +251,65 @@ tbody tr:hover {
   border-radius: 1rem;
 }
 /* tmr continue */
+#productContainer{
+  display: grid;
+}
+
+.productModal{
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.55);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all .3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.productModal.show{
+  opacity: 1;
+  visibility:visible;
+  pointer-events: auto;
+}
+
+.productContent{
+  padding: 1rem 0 1rem 1rem;
+  background:wheat;
+  border-radius: 1rem;
+  width: 51%;
+}
+
+.productContent h2{
+  font-size:2rem;
+  margin-bottom: 1rem;
+}
+
+.productContent input{
+  padding: .5rem;
+  border-radius: .5rem;
+  border-style: none;
+}
+
+.productContent input:focus{
+  outline: none;
+}
+
+.productContent #productCategory{
+  width: 15%;
+  padding: .5rem;
+  border-radius: .5rem;
+}
+
+.productContent #savedProduct{
+  padding: .5rem;
+  border-radius: .5rem;
+  cursor: pointer;
+  background:#f2bd12;
+  border-style: none;
+}

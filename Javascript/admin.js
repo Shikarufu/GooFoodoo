@@ -12,8 +12,8 @@ const content = document.getElementById("content"),
   ordersLink = document.getElementById("ordersLink"),
   usersLink = document.getElementById("usersLink"),
   logoutLink = document.getElementById("logoutLink"),
-  revenueLink=document.getElementById("revenueLink")
-  productLink=document.getElementById("productLink");
+  revenueLink = document.getElementById("revenueLink");
+productLink = document.getElementById("productLink");
 
 function loadDashboardStat() {
   const totalUsers = document.getElementById("totalUsers"),
@@ -112,16 +112,15 @@ logoutLink.addEventListener("click", () => {
   }, 500);
 });
 
-function loadProductData(){
-  
+function loadProductData() {
   fetch(`${api_url}/products/allProducts`)
-  .then(r=>r.json())
-  .then(d=>{
-    const container=document.getElementById("productContainer");
+    .then((r) => r.json())
+    .then((d) => {
+      const container = document.getElementById("productContainer");
 
-    container.innerHTML="";
-    d.forEach(p=>{
-      container+=innerHTML=`
+      container.innerHTML = "";
+      d.forEach((p) => {
+        container += innerHTML = `
         <div class="product-card">
           <img src="${p.image}" alt="">
           <h3>${p.name}</h3>
@@ -133,14 +132,12 @@ function loadProductData(){
           </div>
         </div>
       `;
+      });
     });
-  });
-
-  
 }
 
-function loadProduct(){
-  content.innerHTML=`
+function loadProduct() {
+  content.innerHTML = `
     <div class="section-header">
       <h1>
         Production
@@ -150,27 +147,71 @@ function loadProduct(){
         + add product
       </button>
     </div>
-
-    <div id="productContainer">
-      
-    </div>
+    <table class="products-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Category</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="productsContainer">
+      </tbody>
+    </table>
   `;
+  const addProduct = document.getElementById("addProductBtn");
+
+  addProduct.addEventListener("click", () => {
+    productModal.classList.add("show");
+  });
 
   loadProductData();
 }
 
-function loadRevenueData(){
-  fetch(`${api_url}/users/dashboard/revenue`)
-  .then(r=>r.json())
-  .then(d=>{
-    document.getElementById("totalRevenue").textContent=d;
+const productModal = document.getElementById("productModal"),
+  savedProduct = document.getElementById("savedProduct");
+// input variable
+const productName = document.getElementById("productName"),
+  productPrice = document.getElementById("productPrice"),
+  productCategory = document.getElementById("productCategory"),
+  productImg = document.getElementById("productImg");
+
+savedProduct.addEventListener("click", () => {
+  productModal.classList.remove("show");
+  const product = {
+    name: productName.value ?? "",
+    price: productPrice.value ?? "",
+    category: productCategory.value ?? "",
+    img: productImg.value ?? "",
+  };
+
+  fetch(`${api_url}/addProduct`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(product),
+  }).then(()=>{
+    loadProduct();
   });
+});
+
+
+function loadRevenueData() {
+  fetch(`${api_url}/users/dashboard/revenue`)
+    .then((r) => r.json())
+    .then((d) => {
+      document.getElementById("totalRevenue").textContent = d;
+    });
 
   fetch(`${api_url}/users/dashboard/orders`)
-  .then(r=>r.json())
-  .then(d=>{
-    document.getElementById("revenueOrders").textContent=d;
-  });
+    .then((r) => r.json())
+    .then((d) => {
+      document.getElementById("revenueOrders").textContent = d;
+    });
 }
 
 function loadRevenue() {
@@ -361,7 +402,7 @@ function loadUsers() {
 dashboardLink.addEventListener("click", loadDashboard);
 ordersLink.addEventListener("click", loadOrders);
 usersLink.addEventListener("click", loadUsers);
-revenueLink.addEventListener("click",loadRevenue);
-productLink.addEventListener("click",loadProduct);
+revenueLink.addEventListener("click", loadRevenue);
+productLink.addEventListener("click", loadProduct);
 
 loadDashboard();

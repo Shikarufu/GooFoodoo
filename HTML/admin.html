@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GooFoodoo | Dashboard</title>
-    <link rel="icon" href="../images/logo.webp">
+    <link rel="icon" href="../images/logo.webp" />
     <link rel="stylesheet" href="../CSS/admin.css" />
     <script defer src="../Javascript/config.js"></script>
     <script defer src="../Javascript/admin.js"></script>
@@ -18,17 +18,28 @@
         <a href="#" id="usersLink" class="nav-link">Users</a>
         <a href="#" id="revenueLink" class="nav-link">Revenue</a>
         <a href="#" id="productLink" class="nav-link">Product</a>
-        <a href="#" id="logoutLink" class="nav-link" style="color: red;">Logout</a>
+        <a href="#" id="logoutLink" class="nav-link" style="color: red"
+          >Logout</a
+        >
       </aside>
-    
-      
 
       <main class="main-content">
-        <div id="content">
-          
+        <div id="content"></div>
+        <div id="productModal" class="productModal">
+          <div class="productContent">
+            <h2>Add Product</h2>
+            <input id="productName" placeholder="Product Name" />
+            <input id="productPrice" placeholder="Product Price" />
+            <select name="" id="productCategory">
+              <option value="">Food</option>
+              <option value="">Drink</option>
+            </select>
+            <input id="productImg" placeholder="Product Image" />
+
+            <button id="savedProduct">Save product</button>
+          </div>
         </div>
       </main>
-      
     </div>
   </body>
 </html>
