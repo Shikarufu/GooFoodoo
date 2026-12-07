@@ -112,6 +112,33 @@ logoutLink.addEventListener("click", () => {
   }, 500);
 });
 
+function loadProductData(){
+  
+  fetch(`${api_url}/products/allProducts`)
+  .then(r=>r.json())
+  .then(d=>{
+    const container=document.getElementById("productContainer");
+
+    container.innerHTML="";
+    d.forEach(p=>{
+      container+=innerHTML=`
+        <div class="product-card">
+          <img src="${p.image}" alt="">
+          <h3>${p.name}</h3>
+          <p>$${p.price}</p>
+          <span>${p.category}</span>
+          <div class="actions">
+            <button onclick="editProduct(${p.id})">Edit</button>
+            <button onclick="deleteProduct(${p.id})">Delete</button>
+          </div>
+        </div>
+      `;
+    });
+  });
+
+  
+}
+
 function loadProduct(){
   content.innerHTML=`
     <div class="section-header">
@@ -124,10 +151,12 @@ function loadProduct(){
       </button>
     </div>
 
-    <div id="productTables">
+    <div id="productContainer">
       
     </div>
   `;
+
+  loadProductData();
 }
 
 function loadRevenueData(){
