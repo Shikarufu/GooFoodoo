@@ -188,7 +188,7 @@ savedProduct.addEventListener("click", () => {
     img: productImg.value ?? "",
   };
 
-  fetch(`${api_url}/addProduct`, {
+  fetch(`${api_url}/products/addProduct`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
