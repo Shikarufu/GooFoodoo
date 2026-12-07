@@ -183,7 +183,7 @@ savedProduct.addEventListener("click", () => {
   productModal.classList.remove("show");
   const product = {
     name: productName.value ?? "",
-    price: productPrice.value ?? "",
+    price: Number(productPrice.value) ?? "",
     category: productCategory.value ?? "",
     img: productImg.value ?? "",
   };
