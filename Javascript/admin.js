@@ -150,6 +150,12 @@ function deleteProduct(id) {
     loadProduct();
   });
 }
+const productModalUpdate=document.getElementById("productModalUpdate"),
+      productNameUpdate=document.getElementById("productNameUpdate"),
+      productPriceUpdate=document.getElementById("productPriceUpdate"),
+      productCategoryUpdate=document.getElementById("productCategoryUpdate"),
+      productImgUpdate=document.getElementById("productImgUpdate"),
+      updateBtn=document.getElementById("updateBtn");
 
 let currentId = null;
 function editProduct(id) {
@@ -160,13 +166,33 @@ function editProduct(id) {
     })
     .then((d) => {
       currentId = d.id;
-      productName.value = d.name;
-      productPrice.value = d.price;
-      productCategory.value = d.category;
-      productImg.value = d.img;
-      productModal.classList.add("show");
+      productNameUpdate.value = d.name;
+      productPriceUpdate.value = d.price;
+      productCategoryUpdate.value = d.category;
+      productImgUpdate.value = d.img;
+      productModalUpdate.classList.add("show");
     });
 }
+
+updateBtn.addEventListener("click",()=>{
+  const updateProduct={
+    name:productNameUpdate,
+    price:productPriceUpdate,
+    category:productCategoryUpdate,
+    img:productImgUpdate
+  };
+
+  fetch(`${api_url}/products/${currentId}`,{
+    method:"PUT",
+    header:{
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify(updateProduct)
+  }).then(()=>{
+    alert("Product updated");
+    loadProduct();
+  });
+})
 
 okBtn.addEventListener("click", () => {
   successModal.classList.remove("show");

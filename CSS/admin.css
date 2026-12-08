@@ -300,13 +300,15 @@ tbody tr:hover {
   outline: none;
 }
 
-.productContent #productCategory{
+.productContent #productCategory,
+.productContent #productCategoryUpdate{
   width: 15%;
   padding: .5rem;
   border-radius: .5rem;
 }
 
-.productContent #savedProduct{
+.productContent #savedProduct,
+.productContent #updateBtn{
   padding: .5rem;
   border-radius: .5rem;
   cursor: pointer;
