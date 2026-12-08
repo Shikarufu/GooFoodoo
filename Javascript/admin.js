@@ -176,15 +176,15 @@ function editProduct(id) {
 
 updateBtn.addEventListener("click",()=>{
   const updateProduct={
-    name:productNameUpdate,
-    price:productPriceUpdate,
-    category:productCategoryUpdate,
-    img:productImgUpdate
+    name:productNameUpdate ?? "",
+    price:Number(productPriceUpdate) ?? "",
+    category:productCategoryUpdate ?? "",
+    img:productImgUpdate ?? ""
   };
 
   fetch(`${api_url}/products/${currentId}`,{
     method:"PUT",
-    header:{
+    headers:{
       "Content-Type":"application/json"
     },
     body:JSON.stringify(updateProduct)

@@ -39,7 +39,7 @@ public class productController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("msg","Product not found"));
         }
 
-        return ResponseEntity.ok(pro);
+        return ResponseEntity.ok(pro.get());
     }
 
     @PostMapping("/addProduct")
