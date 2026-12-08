@@ -120,10 +120,19 @@ function loadProductData() {
 
       container.innerHTML = "";
       d.forEach((p) => {
+        const rawImg = (p.img ?? "").trim();
+        const fileName = rawImg
+          .replace(/^(\.\.\/)+/, "")
+          .replace(/^images\//, "");
+        const imgSrc = rawImg.startsWith("http")
+          ? rawImg
+          : fileName
+            ? `../images/${fileName}`
+            : "";
         container.innerHTML += `
         <tr>
           <td>${p.id}</td>
-          <td><img src="../images/${p.image}" alt="${p.name ?? ""}" style="width: 50px; height: 50px; object-fit: cover;"></td>
+          <td><img src="${imgSrc}" alt="${p.name ?? ""}" style="width: 50px; height: 50px; object-fit: cover;"></td>
           <td>${p.name}</td>
           <td>$${p.price}</td>
           <td>${p.category}</td>
@@ -147,15 +156,16 @@ function deleteProduct(id) {
     method: "DELETE",
   }).then(() => {
     successModal.classList.add("show");
+    msg.textContent = "Deletd Successfull";
     loadProduct();
   });
 }
-const productModalUpdate=document.getElementById("productModalUpdate"),
-      productNameUpdate=document.getElementById("productNameUpdate"),
-      productPriceUpdate=document.getElementById("productPriceUpdate"),
-      productCategoryUpdate=document.getElementById("productCategoryUpdate"),
-      productImgUpdate=document.getElementById("productImgUpdate"),
-      updateBtn=document.getElementById("updateBtn");
+const productModalUpdate = document.getElementById("productModalUpdate"),
+  productNameUpdate = document.getElementById("productNameUpdate"),
+  productPriceUpdate = document.getElementById("productPriceUpdate"),
+  productCategoryUpdate = document.getElementById("productCategoryUpdate"),
+  productImgUpdate = document.getElementById("productImgUpdate"),
+  updateBtn = document.getElementById("updateBtn");
 
 let currentId = null;
 function editProduct(id) {
@@ -173,29 +183,31 @@ function editProduct(id) {
       productModalUpdate.classList.add("show");
     });
 }
-
-updateBtn.addEventListener("click",()=>{
-  const updateProduct={
-    name:productNameUpdate ?? "",
-    price:Number(productPriceUpdate) ?? "",
-    category:productCategoryUpdate ?? "",
-    img:productImgUpdate ?? ""
+const msg = document.getElementById("msg");
+updateBtn.addEventListener("click", () => {
+  const updateProduct = {
+    name: productNameUpdate.value,
+    price: Number(productPriceUpdate.value),
+    category: productCategoryUpdate.value,
+    img: productImgUpdate.value,
   };
 
-  fetch(`${api_url}/products/${currentId}`,{
-    method:"PUT",
-    headers:{
-      "Content-Type":"application/json"
+  fetch(`${api_url}/products/${currentId}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
     },
-    body:JSON.stringify(updateProduct)
-  }).then(()=>{
-    alert("Product updated");
+    body: JSON.stringify(updateProduct),
+  }).then(() => {
+    successModal.classList.add("show");
+    msg.textContent = "Updated Successfull";
     loadProduct();
   });
-})
+});
 
 okBtn.addEventListener("click", () => {
   successModal.classList.remove("show");
+  productModalUpdate.classList.remove("show");
 });
 
 function loadProduct() {
@@ -227,11 +239,11 @@ function loadProduct() {
   const addProduct = document.getElementById("addProductBtn");
 
   addProduct.addEventListener("click", () => {
-    currentId=null;
-    productName.value="";
-    productPrice.value="";
-    productCategory.value="";
-    productImg.value=""
+    currentId = null;
+    productName.value = "";
+    productPrice.value = "";
+    productCategory.value = "";
+    productImg.value = "";
     productModal.classList.add("show");
   });
 
