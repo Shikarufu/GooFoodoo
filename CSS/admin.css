@@ -483,3 +483,27 @@ tbody tr:hover {
 #productsContainer tr:nth-child(odd){
   background:rgb(173, 230, 195);
 }
+
+
+#closeBtn,
+#closeBtn1{
+  background: red;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  margin-right: 1rem;
+  border-style: none;
+  cursor: pointer;
+  transition: .3s ease;
+  font-size: 1.2rem;
+}
+
+#closeBtn:hover,
+#closeBtn1:hover{
+  transform: scale(1) translateY(-2px);
+}
+
+.top{
+  display: flex;
+  justify-content: space-between;
+}

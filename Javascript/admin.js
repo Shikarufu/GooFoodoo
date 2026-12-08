@@ -149,7 +149,17 @@ function loadProductData() {
 }
 
 const successModal = document.getElementById("successModal"),
-  okBtn = document.getElementById("okBtn");
+  okBtn = document.getElementById("okBtn"),
+  closeBtn=document.getElementById("closeBtn"),
+  closeBtn1=document.getElementById("closeBtn1");
+
+closeBtn.addEventListener("click",()=>{
+  productModal.classList.remove("show");
+});
+
+closeBtn1.addEventListener("click",()=>{
+  productModalUpdate.classList.remove("show");
+});
 
 function deleteProduct(id) {
   fetch(`${api_url}/products/${id}`, {
