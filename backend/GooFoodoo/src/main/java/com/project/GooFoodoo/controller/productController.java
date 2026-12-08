@@ -30,6 +30,17 @@ public class productController {
 
         return ResponseEntity.ok((p));
     }
+//    for update
+//    fetch first,edit then save
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getProduct(@PathVariable Long id){
+        Optional<product> pro=productRepository.findById(id);
+        if(pro.isEmpty()){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("msg","Product not found"));
+        }
+
+        return ResponseEntity.ok(pro);
+    }
 
     @PostMapping("/addProduct")
 //    public product addProduct(@RequestBody product p){

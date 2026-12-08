@@ -116,25 +116,61 @@ function loadProductData() {
   fetch(`${api_url}/products/allProducts`)
     .then((r) => r.json())
     .then((d) => {
-      const container = document.getElementById("productContainer");
+      let container = document.getElementById("productsContainer");
 
       container.innerHTML = "";
       d.forEach((p) => {
-        container += innerHTML = `
-        <div class="product-card">
-          <img src="${p.image}" alt="">
-          <h3>${p.name}</h3>
-          <p>$${p.price}</p>
-          <span>${p.category}</span>
-          <div class="actions">
-            <button onclick="editProduct(${p.id})">Edit</button>
-            <button onclick="deleteProduct(${p.id})">Delete</button>
-          </div>
-        </div>
+        container.innerHTML += `
+        <tr>
+          <td>${p.id}</td>
+          <td><img src="../images/${p.image}" alt="${p.name ?? ""}" style="width: 50px; height: 50px; object-fit: cover;"></td>
+          <td>${p.name}</td>
+          <td>$${p.price}</td>
+          <td>${p.category}</td>
+          <td>
+            <div class="btn">
+              <button id="editBtn" onclick="editProduct(${p.id})">Edit</button>
+              <button id="deleteBtn" onclick="deleteProduct(${p.id})">Delete</button>
+            </div>
+          </td>
+        </tr>
       `;
       });
     });
 }
+
+const successModal = document.getElementById("successModal"),
+  okBtn = document.getElementById("okBtn");
+
+function deleteProduct(id) {
+  fetch(`${api_url}/products/${id}`, {
+    method: "DELETE",
+  }).then(() => {
+    successModal.classList.add("show");
+    loadProduct();
+  });
+}
+
+let currentId = null;
+function editProduct(id) {
+  fetch(`${api_url}/products/${id}`)
+    .then((r) => {
+      if (!r.ok) console.log(`${r.status}`);
+      return r.json();
+    })
+    .then((d) => {
+      currentId = d.id;
+      productName.value = d.name;
+      productPrice.value = d.price;
+      productCategory.value = d.category;
+      productImg.value = d.img;
+      productModal.classList.add("show");
+    });
+}
+
+okBtn.addEventListener("click", () => {
+  successModal.classList.remove("show");
+});
 
 function loadProduct() {
   content.innerHTML = `
@@ -165,6 +201,11 @@ function loadProduct() {
   const addProduct = document.getElementById("addProductBtn");
 
   addProduct.addEventListener("click", () => {
+    currentId=null;
+    productName.value="";
+    productPrice.value="";
+    productCategory.value="";
+    productImg.value=""
     productModal.classList.add("show");
   });
 
@@ -182,10 +223,10 @@ const productName = document.getElementById("productName"),
 savedProduct.addEventListener("click", () => {
   productModal.classList.remove("show");
   const product = {
-    name: productName.value ?? "",
+    name: productName.value.trim() ?? "",
     price: Number(productPrice.value) ?? "",
-    category: productCategory.value ?? "",
-    img: productImg.value ?? "",
+    category: productCategory.value.trim() ?? "",
+    img: productImg.value.trim() ?? "",
   };
 
   fetch(`${api_url}/products/addProduct`, {
@@ -194,11 +235,10 @@ savedProduct.addEventListener("click", () => {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(product),
-  }).then(()=>{
+  }).then(() => {
     loadProduct();
   });
 });
-
 
 function loadRevenueData() {
   fetch(`${api_url}/users/dashboard/revenue`)
