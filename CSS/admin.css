@@ -500,6 +500,7 @@ tbody tr:hover {
 
 #closeBtn:hover,
 #closeBtn1:hover{
+  /* tmr fetch every time we add product show to the menu instead from .json file */
   transform: scale(1) translateY(-2px);
 }
 

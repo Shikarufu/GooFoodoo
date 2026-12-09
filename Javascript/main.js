@@ -168,10 +168,10 @@ const showCart = (category = "") => {
     // remember innerHTML everthing inside it we can style it
     orderCard.innerHTML = `
     <div class="card-image">
-      <img src="${p.image}" alt="burger">
+      <img src="./images/${p.img}" alt="burger">
     </div>
     <h4>${p.name}</h4>
-    <h4 class="price">${p.price}</h4>
+    <h4 class="price">$${p.price}</h4>
     <div class="bottom-card">
       <button
        class="fv-btn
@@ -294,11 +294,11 @@ const addToCart = (product) => {
 // syntax
 // fetch('file.').then(repsonse=>repsonse.json()).then(data=>{array=data});
 const initApp = () => {
-  fetch("product.json")
+  fetch(`${api_url}/products/allProducts`)
     .then((response) => response.json())
     .then((data) => {
       productList = data;
-      // console.log(productList);
+      console.log(productList);
       // showCart();
       // cardList.innerHTML = "";
     });
