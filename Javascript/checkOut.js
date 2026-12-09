@@ -381,7 +381,7 @@ document.getElementById("placeOrderBtn").addEventListener("click", async () => {
     items: cartProduct.map((item) => ({
       productName: item.name,
       quantity: item.quantity || 1,
-      price: parseFloat(item.price.replace("$", "")),
+      price: parseFloat(item.price),
     })),
   };
   console.log(orderRequest);
