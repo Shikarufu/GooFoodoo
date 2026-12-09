@@ -298,7 +298,7 @@ const initApp = () => {
     .then((response) => response.json())
     .then((data) => {
       productList = data;
-      console.log(productList);
+      // console.log(productList);
       // showCart();
       // cardList.innerHTML = "";
     });

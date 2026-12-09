@@ -114,6 +114,13 @@ body.fade-out {
   border-collapse: collapse;
 }
 
+
+.orders-table thead th {
+  z-index: 2;
+  top: 0;
+  position: sticky;
+}
+
 .order-table thead th {
   font-size: 0.8rem;
   text-transform: uppercase;
@@ -165,6 +172,10 @@ body.fade-out {
   padding: 1.5rem;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
   margin-top: 20px;
+  max-height: 690px;
+  overflow-y: auto;
+  position: relative;
+  border-spacing: 0;
 }
 
 table {
@@ -243,20 +254,19 @@ tbody tr:hover {
   box-shadow: 0 10px 25px rgba(242, 189, 18, 0.35);
 }
 
-.add-btn{
-  background:#f2bd12;
+.add-btn {
+  background: #f2bd12;
   border: none;
   cursor: pointer;
   padding: 1rem;
   border-radius: 1rem;
 }
 /* tmr continue */
-#productContainer{
+#productContainer {
   display: grid;
 }
 
-.productModal{
-
+.productModal {
   position: fixed;
   inset: 0;
   z-index: 9999;
@@ -268,58 +278,58 @@ tbody tr:hover {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: all .3s ease;
+  transition: all 0.3s ease;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
-.productModal.show{
+.productModal.show {
   opacity: 1;
-  visibility:visible;
+  visibility: visible;
   pointer-events: auto;
 }
 
-.productContent{
+.productContent {
   padding: 1rem 0 1rem 1rem;
-  background:wheat;
+  background: wheat;
   border-radius: 1rem;
   width: 51%;
 }
 
-.productContent h2{
-  font-size:2rem;
+.productContent h2 {
+  font-size: 2rem;
   margin-bottom: 1rem;
 }
 
-.productContent input{
-  padding: .5rem;
-  border-radius: .5rem;
+.productContent input {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
   border-style: none;
 }
 
-.productContent input:focus{
+.productContent input:focus {
   outline: none;
 }
 
 .productContent #productCategory,
-.productContent #productCategoryUpdate{
+.productContent #productCategoryUpdate {
   width: 15%;
-  padding: .5rem;
-  border-radius: .5rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
 }
 
 .productContent #savedProduct,
-.productContent #updateBtn{
-  padding: .5rem;
-  border-radius: .5rem;
+.productContent #updateBtn {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
   cursor: pointer;
-  background:#f2bd12;
+  background: #f2bd12;
   border-style: none;
 }
 
 #editBtn,
-#deleteBtn{
-  padding: .5rem;
-  border-radius: .5rem;
+#deleteBtn {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
   color: black;
   border-style: none;
   border: 1px solid transparent;
@@ -327,31 +337,29 @@ tbody tr:hover {
   cursor: pointer;
 }
 
-#editBtn{
-  background:rgb(47, 241, 255);
-  transition: .3s ease;
+#editBtn {
+  background: rgb(47, 241, 255);
+  transition: 0.3s ease;
 }
 
-#deleteBtn{
-  background:rgb(248, 34, 34);
-  transition: .3s ease;
+#deleteBtn {
+  background: rgb(248, 34, 34);
+  transition: 0.3s ease;
 }
 
-
-#editBtn:hover{
-  border:1px solid rgb(47, 241, 255);
+#editBtn:hover {
+  border: 1px solid rgb(47, 241, 255);
   color: rgb(47, 241, 255);
   background: white;
-  
 }
 
-#deleteBtn:hover{
-  border:1px solid rgb(248, 34, 34);
+#deleteBtn:hover {
+  border: 1px solid rgb(248, 34, 34);
   color: rgb(248, 34, 34);
   background: white;
 }
 
-.success-modal{
+.success-modal {
   position: fixed;
   inset: 0;
   z-index: 9999;
@@ -363,18 +371,18 @@ tbody tr:hover {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: all .3s ease;
+  transition: all 0.3s ease;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
-.success-modal.show{
+.success-modal.show {
   opacity: 1;
-  visibility:visible;
+  visibility: visible;
   pointer-events: auto;
 }
 
-.success-content{
-  background:whitesmoke;
+.success-content {
+  background: whitesmoke;
   padding: 2.5rem 2rem;
   text-align: center;
   max-width: 350px;
@@ -385,32 +393,30 @@ tbody tr:hover {
     transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
     opacity 0.3s ease;
   border-radius: 1rem;
-
 }
 
-.success-content h2{
+.success-content h2 {
   font-size: 1.6rem;
   margin: 2rem 0 1rem 0;
 }
 
-.success-modal.show .success-content{
+.success-modal.show .success-content {
   transform: scale(1);
 }
 
-.success-modal .success-btn{
+.success-modal .success-btn {
   width: 50%;
-  background:rgb(255, 196, 0);
+  background: rgb(255, 196, 0);
   border: none;
   border-radius: 1rem;
-  padding: .8rem .2rem .8rem .2rem;
+  padding: 0.8rem 0.2rem 0.8rem 0.2rem;
   font-size: 1rem;
   font-weight: 600;
-  transition: all .3s ease;
+  transition: all 0.3s ease;
   cursor: pointer;
 }
 
-
-.checkmark-circle{
+.checkmark-circle {
   width: 80px;
   height: 80px;
   border-radius: 50%;
@@ -421,7 +427,7 @@ tbody tr:hover {
   margin: 0 auto;
 }
 
-.checkmark{
+.checkmark {
   width: 18px;
   height: 36px;
   border-right: 2px solid white;
@@ -429,64 +435,88 @@ tbody tr:hover {
   transform: rotate(45deg);
 }
 
-.success-modal.show .checkmark{
-  animation:checkAppear .45s ease .4s forwards,
-  checkBounce .25s ease .9s; 
+.success-modal.show .checkmark {
+  animation:
+    checkAppear 0.45s ease 0.4s forwards,
+    checkBounce 0.25s ease 0.9s;
 }
 
-.success-modal.show .checkmark-circle{
-  animation:popCircle .4s ease forwards;
+.success-modal.show .checkmark-circle {
+  animation: popCircle 0.4s ease forwards;
 }
 
-@keyframes popCircle{
-  0%{
-    transform:  scale(0);
+@keyframes popCircle {
+  0% {
+    transform: scale(0);
   }
-  60%{
-    transform:  scale(1.15);
+  60% {
+    transform: scale(1.15);
   }
-  100%{
+  100% {
     transform: scale(1);
   }
 }
 
-@keyframes checkAppear{
-  0%{
+@keyframes checkAppear {
+  0% {
     opacity: 0;
-    transform:rotate(45deg) scale(0);
+    transform: rotate(45deg) scale(0);
   }
-  100%{
+  100% {
     opacity: 1;
     transform: rotate(45deg) scale(1);
   }
 }
 
-@keyframes checkBounce{
-  0%{
+@keyframes checkBounce {
+  0% {
     transform: rotate(45deg) scale(1);
   }
-  50%{
-    transform:rotate(45deg) scale(1.2);
+  50% {
+    transform: rotate(45deg) scale(1.2);
   }
-  100%{
-    transform:rotate(45deg) scale(1);
+  100% {
+    transform: rotate(45deg) scale(1);
   }
 }
 
-.btn{
+.btn {
   width: 20%;
   display: flex;
   gap: 1rem;
   justify-content: center;
 }
 
-#productsContainer tr:nth-child(odd){
-  background:rgb(173, 230, 195);
+#productsContainer tr:nth-child(odd) {
+  background: rgb(173, 230, 195);
 }
 
+.container {
+  max-height: 680px;
+  overflow-y: auto;
+  position: relative;
+  border-spacing: 0;
+}
+
+.products-table thead th,
+.orders-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.products-table tbody tr,
+.orders-table tbody tr {
+  transition: 0.3s ease;
+}
+
+.products-table tbody tr:hover,
+.orders-table tbody tr:hover {
+  transform: scale(0.95);
+}
 
 #closeBtn,
-#closeBtn1{
+#closeBtn1 {
   background: red;
   border-radius: 50%;
   width: 40px;
@@ -494,17 +524,17 @@ tbody tr:hover {
   margin-right: 1rem;
   border-style: none;
   cursor: pointer;
-  transition: .3s ease;
+  transition: 0.3s ease;
   font-size: 1.2rem;
 }
 
 #closeBtn:hover,
-#closeBtn1:hover{
+#closeBtn1:hover {
   /* tmr fetch every time we add product show to the menu instead from .json file */
   transform: scale(1) translateY(-2px);
 }
 
-.top{
+.top {
   display: flex;
   justify-content: space-between;
 }

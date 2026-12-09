@@ -231,20 +231,22 @@ function loadProduct() {
         + add product
       </button>
     </div>
-    <table class="products-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Image</th>
-          <th>Name</th>
-          <th>Price</th>
-          <th>Category</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody id="productsContainer">
-      </tbody>
-    </table>
+    <div class="container">
+      <table class="products-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productsContainer">
+        </tbody>
+      </table>
+    </div>
   `;
   const addProduct = document.getElementById("addProductBtn");
 
@@ -384,8 +386,8 @@ function loadOrders() {
     <div class="section-header">
       <h1>📦 Orders</h1>
     </div>
-    <div class="table-card">
-      <table>
+    <div class="container">
+      <table class="orders-table">
         <thead>
           <tr>
             <th>Id</th>
@@ -395,9 +397,11 @@ function loadOrders() {
             <th>Status</th>
           </tr>
         </thead>
+
         <tbody id="orders-table">
           
         </tbody>
+
       </table>
     </div>
   `;
