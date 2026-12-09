@@ -65,17 +65,17 @@ function renderCart() {
   let subtotal = 0;
   container.innerHTML = cartProduct
     .map((item, index) => {
-      const price = parseFloat(item.price.replace("$", "")),
+      const price = parseFloat(item.price),
         qty = item.quantity || 1;
 
       subtotal += price * qty;
 
       return `
       <div class="cart-item">
-        <img src="../${item.image}" alt="${item.name}"/>
+        <img src="../images/${item.img}" alt="${item.name}"/>
         <div class="cart-item-info">
           <h4>${item.name}</h4>
-          <div class="price">${item.price}</div>
+          <div class="price">$${item.price}</div>
           <div class="qty-controls">
             <button class="qty-btn" onclick="changeQty(${index},-1)">-</button>
             <span>${qty}</span>
@@ -158,7 +158,7 @@ function updatePreview() {
   let total = 0;
 
   cartProduct.forEach((item) => {
-    const price = parseFloat(item.price.replace("$", ""));
+    const price = Number(item.price);
     // check falsy value
     const qty = item.quantity || 1;
     total += price * qty;

@@ -244,7 +244,7 @@ const addToCart = (product) => {
 
   cartItem.innerHTML = `
   <div class="item-image">
-    <img src="${product.image}" alt="burger">
+    <img src="./images/${product.img}" alt="burger">
   </div>
   <div>
     <h4>${product.name}</h4>
