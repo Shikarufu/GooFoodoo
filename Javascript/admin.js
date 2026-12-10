@@ -416,7 +416,7 @@ function loadOrders() {
         <td>${order.id ?? "No Id"}</td>
         <td>${order.customerName ?? "No Name"}</td>
         <td>${order.paymentMethod ?? "No Payment"}</td>
-        <td>${order.total ?? "No Total"}</td>
+        <td>$${order.total ?? "No Total"}</td>
         <td>
           <span class="status delivered">Delivered</span>
         </td>
